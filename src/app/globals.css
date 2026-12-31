@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-studio: #ecece9;
+  --color-studio-deep: #d9d9d5;
+  --color-ink: #141413;
+  --color-muted: #595955;
+  --color-accent: #c8ff00;
+  --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-studio: #ecece9;
+  --bg-studio-top: #f2f2ef;
+  --bg-studio-bottom: #dadad6;
+  --ink: #141413;
+  --accent: #c8ff00;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-studio);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.studio-backdrop {
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 38%, #f6f6f3 0%, #eaeae6 58%, #d7d7d3 100%);
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.ticker-wrap:hover .ticker-track,
+.ticker-wrap:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+.sr-only-focusable:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

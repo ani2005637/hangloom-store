@@ -1,0 +1,236 @@
+{
+  "hoodie": {
+    "id": "hoodie",
+    "path": "/garments/hoodie.webp",
+    "width": 706,
+    "height": 891,
+    "aspect": 0.7924,
+    "hookX": 0.4967,
+    "hookY": 0.041
+  },
+  "tank": {
+    "id": "tank",
+    "path": "/garments/tank.webp",
+    "width": 548,
+    "height": 963,
+    "aspect": 0.5691,
+    "hookX": 0.497,
+    "hookY": 0.0403
+  },
+  "track-jacket": {
+    "id": "track-jacket",
+    "path": "/garments/track-jacket.webp",
+    "width": 732,
+    "height": 971,
+    "aspect": 0.7539,
+    "hookX": 0.4975,
+    "hookY": 0.0402
+  },
+  "wide-leg-trousers": {
+    "id": "wide-leg-trousers",
+    "path": "/garments/wide-leg-trousers.webp",
+    "width": 472,
+    "height": 1050,
+    "aspect": 0.4495,
+    "hookX": 0.4995,
+    "hookY": 0.0396
+  },
+  "jersey": {
+    "id": "jersey",
+    "path": "/garments/jersey.webp",
+    "width": 731,
+    "height": 951,
+    "aspect": 0.7687,
+    "hookX": 0.497,
+    "hookY": 0.0404
+  },
+  "graphic-tee": {
+    "id": "graphic-tee",
+    "path": "/garments/graphic-tee.webp",
+    "width": 757,
+    "height": 935,
+    "aspect": 0.8096,
+    "hookX": 0.4996,
+    "hookY": 0.0406
+  },
+  "cream-sweatshirt": {
+    "id": "cream-sweatshirt",
+    "path": "/garments/cream-sweatshirt.webp",
+    "width": 704,
+    "height": 923,
+    "aspect": 0.7627,
+    "hookX": 0.5033,
+    "hookY": 0.0407
+  },
+  "denim-jacket": {
+    "id": "denim-jacket",
+    "path": "/garments/denim-jacket.webp",
+    "width": 713,
+    "height": 875,
+    "aspect": 0.8149,
+    "hookX": 0.4959,
+    "hookY": 0.0411
+  },
+  "olive-cargo-pants": {
+    "id": "olive-cargo-pants",
+    "path": "/garments/olive-cargo-pants.webp",
+    "width": 469,
+    "height": 938,
+    "aspect": 0.5,
+    "hookX": 0.4973,
+    "hookY": 0.0405
+  },
+  "black-graphic-tee": {
+    "id": "black-graphic-tee",
+    "path": "/garments/black-graphic-tee.webp",
+    "width": 759,
+    "height": 965,
+    "aspect": 0.7865,
+    "hookX": 0.4956,
+    "hookY": 0.0403
+  },
+  "white-button-shirt": {
+    "id": "white-button-shirt",
+    "path": "/garments/white-button-shirt.webp",
+    "width": 730,
+    "height": 957,
+    "aspect": 0.7628,
+    "hookX": 0.4968,
+    "hookY": 0.0404
+  },
+  "beige-shorts": {
+    "id": "beige-shorts",
+    "path": "/garments/beige-shorts.webp",
+    "width": 682,
+    "height": 850,
+    "aspect": 0.8024,
+    "hookX": 0.4898,
+    "hookY": 0.0414
+  },
+  "men-polo": {
+    "id": "men-polo",
+    "path": "/garments/men-polo.webp",
+    "width": 655,
+    "height": 883,
+    "aspect": 0.7418,
+    "hookX": 0.4952,
+    "hookY": 0.0411
+  },
+  "men-kurta": {
+    "id": "men-kurta",
+    "path": "/garments/men-kurta.webp",
+    "width": 671,
+    "height": 1006,
+    "aspect": 0.667,
+    "hookX": 0.4986,
+    "hookY": 0.04
+  },
+  "men-jeans": {
+    "id": "men-jeans",
+    "path": "/garments/men-jeans.webp",
+    "width": 442,
+    "height": 1011,
+    "aspect": 0.4372,
+    "hookX": 0.5015,
+    "hookY": 0.0399
+  },
+  "women-shirt": {
+    "id": "women-shirt",
+    "path": "/garments/women-shirt.webp",
+    "width": 680,
+    "height": 882,
+    "aspect": 0.771,
+    "hookX": 0.4975,
+    "hookY": 0.0411
+  },
+  "women-kurti": {
+    "id": "women-kurti",
+    "path": "/garments/women-kurti.webp",
+    "width": 626,
+    "height": 1012,
+    "aspect": 0.6186,
+    "hookX": 0.4981,
+    "hookY": 0.0399
+  },
+  "women-saree": {
+    "id": "women-saree",
+    "path": "/garments/women-saree.webp",
+    "width": 440,
+    "height": 1020,
+    "aspect": 0.4314,
+    "hookX": 0.4988,
+    "hookY": 0.0398
+  },
+  "women-dress": {
+    "id": "women-dress",
+    "path": "/garments/women-dress.webp",
+    "width": 389,
+    "height": 936,
+    "aspect": 0.4156,
+    "hookX": 0.4985,
+    "hookY": 0.0405
+  },
+  "women-hoodie": {
+    "id": "women-hoodie",
+    "path": "/garments/women-hoodie.webp",
+    "width": 676,
+    "height": 879,
+    "aspect": 0.7691,
+    "hookX": 0.4979,
+    "hookY": 0.0411
+  },
+  "women-denim-jacket": {
+    "id": "women-denim-jacket",
+    "path": "/garments/women-denim-jacket.webp",
+    "width": 710,
+    "height": 883,
+    "aspect": 0.8041,
+    "hookX": 0.4957,
+    "hookY": 0.0411
+  },
+  "women-jeans": {
+    "id": "women-jeans",
+    "path": "/garments/women-jeans.webp",
+    "width": 484,
+    "height": 1014,
+    "aspect": 0.4773,
+    "hookX": 0.502,
+    "hookY": 0.0399
+  },
+  "women-palazzo": {
+    "id": "women-palazzo",
+    "path": "/garments/women-palazzo.webp",
+    "width": 515,
+    "height": 999,
+    "aspect": 0.5155,
+    "hookX": 0.5022,
+    "hookY": 0.04
+  },
+  "women-skirt": {
+    "id": "women-skirt",
+    "path": "/garments/women-skirt.webp",
+    "width": 524,
+    "height": 888,
+    "aspect": 0.5901,
+    "hookX": 0.497,
+    "hookY": 0.041
+  },
+  "women-coord-set": {
+    "id": "women-coord-set",
+    "path": "/garments/women-coord-set.webp",
+    "width": 489,
+    "height": 1010,
+    "aspect": 0.4842,
+    "hookX": 0.4985,
+    "hookY": 0.0399
+  },
+  "boys-t-shirt": {
+    "id": "boys-t-shirt",
+    "path": "/garments/boys-t-shirt.webp",
+    "width": 718,
+    "height": 882,
+    "aspect": 0.8141,
+    "hookX": 0.4937,
+    "hookY": 0.0411
+  }
+}
