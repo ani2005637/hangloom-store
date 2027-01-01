@@ -17,15 +17,18 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Collection 01 — Interactive 3D Rail",
-  description: "Interactive 3D hanging garment rail. Placeholder catalogue in INR.",
+  title: "Collection 01 — Interactive 3D Clothing Store",
+  description:
+    "Original interactive 3D hanging garment rail and catalogue in INR. Placeholder pricing and measurements.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ecece9",
+  themeColor: "#0b0b0e",
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('free-3d-store-theme');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
 
 export default function RootLayout({
   children,
@@ -33,8 +36,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${interTight.variable} ${ibmPlexMono.variable}`}>
-      <body className="font-sans antialiased selection:bg-[#c8ff00] selection:text-[#141413]">
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${interTight.variable} ${ibmPlexMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="font-sans antialiased selection:bg-[#ff6a1a] selection:text-[#0b0b0e]">
         {children}
       </body>
     </html>

@@ -1,0 +1,94 @@
+{
+  "white-button-shirt": {
+    "powder-blue": "/garments/variants/white-button-shirt--powder-blue.webp",
+    "sage": "/garments/variants/white-button-shirt--sage.webp",
+    "sand": "/garments/variants/white-button-shirt--sand.webp",
+    "charcoal": "/garments/variants/white-button-shirt--charcoal.webp"
+  },
+  "men-polo": {
+    "navy": "/garments/variants/men-polo--navy.webp",
+    "burgundy": "/garments/variants/men-polo--burgundy.webp",
+    "charcoal": "/garments/variants/men-polo--charcoal.webp",
+    "stone": "/garments/variants/men-polo--stone.webp"
+  },
+  "hoodie": {
+    "bone": "/garments/variants/hoodie--bone.webp",
+    "stone": "/garments/variants/hoodie--stone.webp",
+    "forest": "/garments/variants/hoodie--forest.webp",
+    "crimson": "/garments/variants/hoodie--crimson.webp"
+  },
+  "cream-sweatshirt": {
+    "charcoal": "/garments/variants/cream-sweatshirt--charcoal.webp",
+    "sage": "/garments/variants/cream-sweatshirt--sage.webp",
+    "navy": "/garments/variants/cream-sweatshirt--navy.webp",
+    "rust": "/garments/variants/cream-sweatshirt--rust.webp"
+  },
+  "men-kurta": {
+    "sage": "/garments/variants/men-kurta--sage.webp",
+    "sky-blue": "/garments/variants/men-kurta--sky-blue.webp",
+    "sandstone": "/garments/variants/men-kurta--sandstone.webp",
+    "navy": "/garments/variants/men-kurta--navy.webp"
+  },
+  "olive-cargo-pants": {
+    "charcoal": "/garments/variants/olive-cargo-pants--charcoal.webp",
+    "khaki": "/garments/variants/olive-cargo-pants--khaki.webp",
+    "slate-blue": "/garments/variants/olive-cargo-pants--slate-blue.webp"
+  },
+  "wide-leg-trousers": {
+    "charcoal": "/garments/variants/wide-leg-trousers--charcoal.webp",
+    "navy": "/garments/variants/wide-leg-trousers--navy.webp",
+    "beige": "/garments/variants/wide-leg-trousers--beige.webp"
+  },
+  "beige-shorts": {
+    "olive": "/garments/variants/beige-shorts--olive.webp",
+    "navy": "/garments/variants/beige-shorts--navy.webp",
+    "charcoal": "/garments/variants/beige-shorts--charcoal.webp"
+  },
+  "women-shirt": {
+    "cream": "/garments/variants/women-shirt--cream.webp",
+    "sage": "/garments/variants/women-shirt--sage.webp",
+    "blush": "/garments/variants/women-shirt--blush.webp",
+    "charcoal": "/garments/variants/women-shirt--charcoal.webp"
+  },
+  "women-kurti": {
+    "dusty-rose": "/garments/variants/women-kurti--dusty-rose.webp",
+    "mustard": "/garments/variants/women-kurti--mustard.webp",
+    "ivory": "/garments/variants/women-kurti--ivory.webp",
+    "navy": "/garments/variants/women-kurti--navy.webp"
+  },
+  "women-dress": {
+    "olive": "/garments/variants/women-dress--olive.webp",
+    "navy": "/garments/variants/women-dress--navy.webp",
+    "cream": "/garments/variants/women-dress--cream.webp",
+    "charcoal": "/garments/variants/women-dress--charcoal.webp"
+  },
+  "women-hoodie": {
+    "charcoal": "/garments/variants/women-hoodie--charcoal.webp",
+    "cream": "/garments/variants/women-hoodie--cream.webp",
+    "sage": "/garments/variants/women-hoodie--sage.webp",
+    "navy": "/garments/variants/women-hoodie--navy.webp"
+  },
+  "women-palazzo": {
+    "charcoal": "/garments/variants/women-palazzo--charcoal.webp",
+    "olive": "/garments/variants/women-palazzo--olive.webp",
+    "dusty-rose": "/garments/variants/women-palazzo--dusty-rose.webp",
+    "navy": "/garments/variants/women-palazzo--navy.webp"
+  },
+  "women-skirt": {
+    "beige": "/garments/variants/women-skirt--beige.webp",
+    "burgundy": "/garments/variants/women-skirt--burgundy.webp",
+    "olive": "/garments/variants/women-skirt--olive.webp",
+    "navy": "/garments/variants/women-skirt--navy.webp"
+  },
+  "women-coord-set": {
+    "sage": "/garments/variants/women-coord-set--sage.webp",
+    "charcoal": "/garments/variants/women-coord-set--charcoal.webp",
+    "terracotta": "/garments/variants/women-coord-set--terracotta.webp"
+  },
+  "boys-t-shirt": {
+    "sage": "/garments/variants/boys-t-shirt--sage.webp",
+    "charcoal": "/garments/variants/boys-t-shirt--charcoal.webp",
+    "cream": "/garments/variants/boys-t-shirt--cream.webp",
+    "mustard": "/garments/variants/boys-t-shirt--mustard.webp"
+  }
+}

@@ -4,7 +4,8 @@ import { Suspense, useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { Group } from "three";
 import {
-  getDefaultColor,
+  getProductColor,
+  getProductColorImage,
   getSectionProducts,
   type Product,
 } from "@/data/products";
@@ -12,6 +13,7 @@ import { useStore } from "@/store/useStore";
 import cutoutsData from "@/data/garmentCutouts.json";
 import { GarmentCutout } from "./GarmentCutout";
 import { HangTag } from "./HangTag";
+import { MiniPriceTag } from "./MiniPriceTag";
 
 const CUTOUT_MAP = cutoutsData as Record<string, { aspect: number }>;
 
@@ -34,6 +36,12 @@ interface SpringState {
 
 export const RAIL_Y = 1.1;
 export const VISIBLE_WINDOW_SIZE = 6;
+export const VISIBLE_WINDOW_MOBILE = 1;
+
+export function getWindowSizeForWidth(width: number): number {
+  return width < 768 ? VISIBLE_WINDOW_MOBILE : VISIBLE_WINDOW_SIZE;
+}
+
 // Limit turning on the rail to about 25 degrees max (0.436 rad) so cutouts never look flat
 const MAX_TURN_RAD = (25 * Math.PI) / 180;
 const IDLE_ROT_Y = (20 * Math.PI) / 180;
@@ -85,11 +93,14 @@ function HangingItem({
   const wasActiveRef = useRef(false);
   const wasPieceActiveRef = useRef(false);
   const velocityRef = useRef({ vx: 0, vz: 0 });
-  const opacityRef = useRef(index < windowCount ? 1 : 0);
+  const opacityRef = useRef(
+    isNarrow ? (index === 0 ? 1 : index === 1 ? 0.72 : 0) : index < windowCount ? 1 : 0
+  );
 
   const setHoveredId = useStore((s) => s.setHoveredId);
   const setFocusedIndex = useStore((s) => s.setFocusedIndex);
   const openPiece = useStore((s) => s.openPiece);
+  const selectedColorId = useStore((s) => s.selectedColorId);
 
   const isPieceMode = pieceViewId !== null;
   const isSelectedPiece = pieceViewId === product.id;
@@ -97,12 +108,19 @@ function HangingItem({
   const height = product.railHeight;
   const aspect = CUTOUT_MAP[product.cutoutKey]?.aspect ?? 0.684;
   const width = height * aspect;
-  const color = useMemo(() => getDefaultColor(product), [product]);
+  const color = useMemo(
+    () => getProductColor(product, isSelectedPiece ? selectedColorId : null),
+    [product, isSelectedPiece, selectedColorId]
+  );
+  const colorImagePath = useMemo(
+    () => (isSelectedPiece ? getProductColorImage(product, selectedColorId) : product.cutoutPath),
+    [product, isSelectedPiece, selectedColorId]
+  );
 
   const windowCenter = (windowCount - 1) * 0.5;
   const initialX = (index - windowCenter) * spacing;
-  const baseZ = (index % 6) * 0.038 - 0.095;
-  const idleRot = clampTurn(IDLE_ROT_Y);
+  const baseZ = isNarrow ? 0 : (index % 6) * 0.038 - 0.095;
+  const idleRot = isNarrow ? 0 : clampTurn(IDLE_ROT_Y);
 
   const springRef = useRef<SpringState>({
     x: initialX,
@@ -111,7 +129,7 @@ function HangingItem({
     yVel: 0,
     z: baseZ,
     zVel: 0,
-    scale: 1,
+    scale: isNarrow && index > 0 ? 0.88 : 1,
     scaleVel: 0,
     rotY: idleRot,
     rotYVel: 0,
@@ -155,22 +173,41 @@ function HangingItem({
 
     const slotX = (index - windowCenter - offset) * spacing;
     const localSlot = index - offset;
-    const inWindowAlpha =
-      localSlot < -0.65
-        ? 0
-        : localSlot < 0
-          ? 1 + localSlot / 0.65
-          : localSlot > windowCount - 1 + 0.65
-            ? 0
-            : localSlot > windowCount - 1
-              ? 1 - (localSlot - (windowCount - 1)) / 0.65
-              : 1;
+
+    // On mobile, show the main centered piece at 100% AND let the next/prev piece peek clearly at the edge
+    let inWindowAlpha = 1;
+    let mobileEdgeScale = 1;
+    if (isNarrow) {
+      const dist = Math.abs(localSlot);
+      inWindowAlpha =
+        dist <= 0.35
+          ? 1
+          : dist <= 1.05
+            ? 1 - ((dist - 0.35) / 0.7) * 0.26
+            : dist <= 1.55
+              ? Math.max(0, 0.74 * (1 - (dist - 1.05) / 0.5))
+              : 0;
+      mobileEdgeScale = Math.max(0.84, 1 - Math.min(1, dist) * 0.14);
+    } else {
+      inWindowAlpha =
+        localSlot < -0.65
+          ? 0
+          : localSlot < 0
+            ? 1 + localSlot / 0.65
+            : localSlot > windowCount - 1 + 0.65
+              ? 0
+              : localSlot > windowCount - 1
+                ? 1 - (localSlot - (windowCount - 1)) / 0.65
+                : 1;
+    }
 
     let targetX = slotX;
     let targetY = RAIL_Y;
-    let targetZ = baseZ;
-    let targetScale = 1;
-    let targetRotY = idleRot;
+    let targetZ = isNarrow ? -Math.min(1.5, Math.abs(localSlot)) * 0.28 : baseZ;
+    let targetScale = isNarrow ? mobileEdgeScale : 1;
+    let targetRotY = isNarrow
+      ? clampTurn(Math.max(-1, Math.min(1, -localSlot)) * 0.24)
+      : idleRot;
     let targetOpacity = inWindowAlpha;
 
     if (isPieceMode) {
@@ -187,7 +224,7 @@ function HangingItem({
         targetZ = baseZ - 0.35;
         targetOpacity = 0;
       }
-    } else if (activeIndex !== null) {
+    } else if (!isNarrow && activeIndex !== null) {
       if (activeIndex === index) {
         const pullCenter = spacing < 0.56 ? 0.16 : 0.84;
         targetX = Math.max(-2.15, Math.min(2.15, slotX * pullCenter));
@@ -244,7 +281,7 @@ function HangingItem({
       velocityRef.current.vz = s.zVel;
 
       const idleBreathe =
-        isSelectedPiece || activeIndex === index
+        isSelectedPiece || activeIndex === index || (isNarrow && Math.abs(localSlot) < 0.25)
           ? Math.sin(state.clock.elapsedTime * 1.4 + index) * 0.009
           : 0;
       const targetSwingZ = Math.max(-0.18, Math.min(0.18, -accelX * 0.02 + idleBreathe));
@@ -263,6 +300,13 @@ function HangingItem({
     Math.min(width * 0.19, 0.24),
     -height * 0.21,
     0.12,
+  ];
+
+  // Compact price tag position hanging neatly beside the hanger collar neck
+  const miniTagPos: [number, number, number] = [
+    isNarrow ? 0.19 : 0.14,
+    -0.06,
+    0.14,
   ];
 
   return (
@@ -290,17 +334,30 @@ function HangingItem({
         openPiece(product.id, 1);
       }}
     >
-      <GarmentCutout
-        cutoutKey={product.cutoutKey}
-        photoReady={product.photoReady}
-        typeLabel={product.typeLabel}
-        sectionLabel={product.section}
-        colorHex={color.hex}
-        targetHeight={height}
-        velocityRef={velocityRef}
+      <Suspense fallback={null}>
+        <GarmentCutout
+          cutoutKey={product.cutoutKey}
+          overrideImagePath={colorImagePath}
+          photoReady={product.photoReady}
+          typeLabel={product.typeLabel}
+          sectionLabel={product.section}
+          colorHex={color.hex}
+          targetHeight={height}
+          velocityRef={velocityRef}
+          opacityRef={opacityRef}
+          reducedMotion={reducedMotion}
+          index={index}
+        />
+      </Suspense>
+
+      {/* Part 2: Small price tag visible on every hanger on the rail */}
+      <MiniPriceTag
+        product={product}
+        position={miniTagPos}
         opacityRef={opacityRef}
+        pieceMode={isPieceMode}
+        parentVelocityRef={velocityRef}
         reducedMotion={reducedMotion}
-        index={index}
       />
 
       <HangTag
@@ -330,8 +387,9 @@ export function GarmentRail({ reducedMotion }: GarmentRailProps) {
   const smoothOffsetRef = useRef(0);
   // Only mount products & load images for the currently open section!
   const products = useMemo(() => getSectionProducts(section), [section]);
-  const windowCount = Math.min(VISIBLE_WINDOW_SIZE, products.length);
   const isNarrow = size.width < 768;
+  const activeWindowSize = isNarrow ? VISIBLE_WINDOW_MOBILE : VISIBLE_WINDOW_SIZE;
+  const windowCount = Math.min(activeWindowSize, products.length);
 
   useEffect(() => {
     smoothOffsetRef.current = 0;
@@ -339,17 +397,18 @@ export function GarmentRail({ reducedMotion }: GarmentRailProps) {
 
   useFrame((_, rawDelta) => {
     const dt = Math.min(rawDelta, 0.05);
-    const maxOffset = Math.max(0, products.length - VISIBLE_WINDOW_SIZE);
+    const maxOffset = Math.max(0, products.length - activeWindowSize);
     const clampedTarget = Math.max(0, Math.min(maxOffset, railOffset));
     smoothOffsetRef.current +=
-      (clampedTarget - smoothOffsetRef.current) * Math.min(1, dt * (reducedMotion ? 18 : 10));
+      (clampedTarget - smoothOffsetRef.current) *
+      Math.min(1, dt * (reducedMotion ? 18 : 10));
   });
 
+  // On mobile, space garments cleanly so 1 is centered and the next peeks clearly in from the edge
   const spacing = useMemo(() => {
-    if (viewport.width < 4.2) return Math.max(0.42, (viewport.width - 1.2) / 5.4);
-    if (viewport.width < 5.6) return Math.max(0.58, (viewport.width - 1.1) / 5.4);
+    if (isNarrow) return Math.max(1.36, viewport.width * 0.64);
     return Math.min(0.86, Math.max(0.7, (viewport.width - 2.3) / 5.6));
-  }, [viewport.width]);
+  }, [isNarrow, viewport.width]);
 
   const railWidth = Math.max(viewport.width + 8, spacing * 12 + 8);
 

@@ -1,0 +1,14 @@
+{
+  "men-polo": {
+    "imagePath": "/models-worn/men-polo.jpg",
+    "videoPath": "/models-worn/men-polo.mp4"
+  },
+  "white-button-shirt": {
+    "imagePath": "/models-worn/white-button-shirt.jpg",
+    "videoPath": "/models-worn/white-button-shirt.mp4"
+  },
+  "women-dress": {
+    "imagePath": "/models-worn/women-dress.jpg",
+    "videoPath": "/models-worn/women-dress.mp4"
+  }
+}

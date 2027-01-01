@@ -14,18 +14,19 @@ function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
     const aspect = size.width / Math.max(1, size.height);
     const isPiece = activePieceId !== null;
     // Frame hero rail OR pull closer & lift slightly for Piece View
+    // On narrow mobile, zoom closer so 1 garment is hero-sized with next garment peeking at edge
     const targetZ = isPiece
       ? aspect < 0.65
         ? 6.3
         : aspect < 1.05
           ? 5.6
           : 4.95
-      : aspect < 0.6
-        ? 13.0
-        : aspect < 0.78
-          ? 9.8
+      : aspect < 0.65
+        ? 5.95
+        : aspect < 0.85
+          ? 5.9
           : aspect < 1.05
-            ? 7.4
+            ? 7.2
             : aspect < 1.38
               ? 6.1
               : 5.45;
@@ -34,13 +35,15 @@ function CameraRig({ reducedMotion }: { reducedMotion: boolean }) {
         ? 0.08
         : 0.14
       : aspect < 0.65
-        ? 0.16
+        ? 0.48
         : 0.06;
     const lookY = isPiece
       ? aspect < 0.65
         ? -0.34
         : 0.04
-      : 0.04;
+      : aspect < 0.65
+        ? 0.36
+        : 0.04;
 
     const px = reducedMotion ? 0 : state.pointer.x * (isPiece ? 0.1 : 0.18);
     const py = reducedMotion ? 0 : state.pointer.y * (isPiece ? 0.04 : 0.06);
@@ -60,6 +63,7 @@ interface StudioSceneProps {
 
 export function StudioScene({ onWebGLUnavailable }: StudioSceneProps) {
   const clearActive = useStore((s) => s.clearActive);
+  const theme = useStore((s) => s.theme);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -139,11 +143,11 @@ export function StudioScene({ onWebGLUnavailable }: StudioSceneProps) {
         />
         <Lightformer
           form="rect"
-          intensity={1.6}
+          intensity={theme === "dark" ? 2.2 : 1.6}
           position={[-6, 2, 2]}
           rotation={[0, Math.PI / 2, 0]}
           scale={[8, 6, 1]}
-          color="#f2f4f8"
+          color={theme === "dark" ? "#c4b5fd" : "#f2f4f8"}
         />
         <Lightformer
           form="rect"
@@ -162,12 +166,12 @@ export function StudioScene({ onWebGLUnavailable }: StudioSceneProps) {
       {/* Soft garment-silhouette contact shadow anchored on the studio floor beneath the rail */}
       <ContactShadows
         position={[0, -1.16, 0]}
-        opacity={0.32}
+        opacity={theme === "dark" ? 0.55 : 0.3}
         scale={12}
         blur={2.8}
         far={4.0}
         resolution={512}
-        color="#181817"
+        color={theme === "dark" ? "#030205" : "#181817"}
       />
     </Canvas>
   );

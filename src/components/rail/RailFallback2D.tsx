@@ -1,66 +1,71 @@
 "use client";
 
-import {
-  COLLECTION_LABEL,
-  HERO_WORDMARK,
-  PLACEHOLDER_NOTE,
-  TICKER_ITEMS,
-  formatPrice,
-} from "@/lib/config";
-import { getDefaultColor, MEN_PRODUCTS } from "@/data/products";
+import { getDefaultColor, getSectionProducts } from "@/data/products";
+import { formatPrice } from "@/lib/config";
+import { getStrings } from "@/lib/i18n";
+import { selectBagCount, useStore } from "@/store/useStore";
 
 export function RailFallback2D() {
+  const section = useStore((s) => s.section);
+  const lang = useStore((s) => s.lang);
+  const bagCount = useStore(selectBagCount);
+  const setBagOpen = useStore((s) => s.setBagOpen);
+  const openPiece = useStore((s) => s.openPiece);
+
+  const t = getStrings(lang);
+  const products = getSectionProducts(section);
+
   return (
-    <main className="studio-backdrop flex min-h-screen flex-col justify-between overflow-y-auto">
-      <header className="flex items-center justify-between px-4 py-5 sm:px-7">
-        <span className="rounded-full border border-[#141413]/12 bg-white/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#141413]">
-          {COLLECTION_LABEL}
+    <section className="studio-backdrop px-4 py-8 sm:px-8">
+      <div className="mx-auto flex max-w-5xl items-center justify-between">
+        <span className="rounded-full border border-[var(--border-strong)] bg-[var(--card)] px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink)]">
+          {t.brandlessTag}
         </span>
-        <span className="rounded-full bg-[#c8ff00] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#141413]">
-          {HERO_WORDMARK}
-        </span>
-        <span className="rounded-full border border-[#141413]/18 bg-white/80 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#141413]">
-          Bag (0)
-        </span>
-      </header>
+        <button
+          type="button"
+          onClick={() => setBagOpen(true)}
+          className="rounded-full bg-[var(--accent)] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--accent-ink)]"
+        >
+          {t.bagLabel} ({bagCount})
+        </button>
+      </div>
 
-      <section className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8">
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold tracking-[-0.04em] text-[#141413] sm:text-5xl">
-            Men
-          </h1>
-          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#595955]">
-            2D view active · {PLACEHOLDER_NOTE}
-          </p>
-        </div>
+      <div className="mx-auto mt-8 max-w-5xl text-center">
+        <h1 className="text-3xl font-bold tracking-[-0.04em] text-[var(--ink)] sm:text-5xl">
+          {t.sections[section]}
+        </h1>
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
+          {t.view2dActive} · {t.placeholderNote}
+        </p>
 
-        <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {MEN_PRODUCTS.map((product) => {
+        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {products.map((product) => {
             const color = getDefaultColor(product);
             return (
               <li
                 key={product.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#141413]/10 bg-white/75 p-4"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-left"
               >
-                <div
-                  className="mb-4 flex aspect-[3/4] items-center justify-center rounded-xl p-3"
-                  style={{ backgroundColor: color.backdropHex }}
+                <button
+                  type="button"
+                  onClick={() => openPiece(product.id, 1)}
+                  className="mb-4 flex aspect-[3/4] items-center justify-center rounded-xl bg-[var(--bg-elevated)] p-3"
                 >
                   {product.cutoutPath ? (
                     <img
                       src={product.cutoutPath}
                       alt={`${product.name} in ${color.name}`}
-                      className="h-full w-full object-contain drop-shadow-[0_14px_20px_rgba(20,20,19,0.14)]"
+                      className="h-full w-full object-contain"
                     />
                   ) : (
-                    <span className="rounded-full bg-[#141413] px-3 py-1 font-mono text-[10px] font-bold uppercase text-[#c8ff00]">
-                      Photo coming soon
+                    <span className="rounded-full bg-[var(--accent)] px-3 py-1 font-mono text-[10px] font-bold uppercase text-[var(--accent-ink)]">
+                      {t.photoComingSoon}
                     </span>
                   )}
-                </div>
+                </button>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#141413]">{product.name}</h2>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[#595955]">
+                  <h2 className="text-sm font-semibold text-[var(--ink)]">{product.name}</h2>
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--muted)]">
                     {product.typeLabel} · {formatPrice(product.price)}
                   </p>
                 </div>
@@ -68,11 +73,7 @@ export function RailFallback2D() {
             );
           })}
         </ul>
-      </section>
-
-      <footer className="border-t border-[#141413]/12 bg-[#c8ff00] px-4 py-2 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#141413]">
-        {TICKER_ITEMS.join(" · ")}
-      </footer>
-    </main>
+      </div>
+    </section>
   );
 }

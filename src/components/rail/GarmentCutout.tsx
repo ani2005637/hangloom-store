@@ -170,6 +170,7 @@ function CurvedGarmentPlane({
 
 interface RealCutoutProps {
   cutoutKey: string;
+  overrideImagePath?: string | null;
   targetHeight: number;
   velocityRef: React.RefObject<{ vx: number; vz: number }>;
   opacityRef: React.RefObject<number>;
@@ -177,9 +178,10 @@ interface RealCutoutProps {
   index: number;
 }
 
-function RealCutout({ cutoutKey, ...rest }: RealCutoutProps) {
+function RealCutout({ cutoutKey, overrideImagePath, ...rest }: RealCutoutProps) {
   const meta = CUTOUT_MAP[cutoutKey];
-  const texture = useTexture(meta.path);
+  const texturePath = overrideImagePath || meta.path;
+  const texture = useTexture(texturePath);
   return (
     <CurvedGarmentPlane
       texture={texture}
@@ -333,6 +335,7 @@ function PlaceholderGarmentCard({
 
 interface GarmentCutoutProps {
   cutoutKey: string;
+  overrideImagePath?: string | null;
   photoReady: boolean;
   typeLabel: string;
   sectionLabel: string;
@@ -346,6 +349,7 @@ interface GarmentCutoutProps {
 
 export function GarmentCutout({
   cutoutKey,
+  overrideImagePath,
   photoReady,
   typeLabel,
   sectionLabel,
@@ -353,7 +357,13 @@ export function GarmentCutout({
   ...rest
 }: GarmentCutoutProps) {
   if (photoReady && CUTOUT_MAP[cutoutKey]) {
-    return <RealCutout cutoutKey={cutoutKey} {...rest} />;
+    return (
+      <RealCutout
+        cutoutKey={cutoutKey}
+        overrideImagePath={overrideImagePath}
+        {...rest}
+      />
+    );
   }
   return (
     <PlaceholderGarmentCard

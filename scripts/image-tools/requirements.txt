@@ -1,0 +1,6 @@
+# Free local image processing tools (zero paid APIs!)
+opencv-python>=4.10.0
+pillow>=10.4.0
+numpy>=1.26.0
+rembg>=2.0.59
+onnxruntime>=1.19.0

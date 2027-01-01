@@ -42,20 +42,20 @@ const ITEMS = [
   { id: "women-coord-set", outerTol: 62, stepTol: 18, holeTol: 26, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
   // Boys (12 types)
   { id: "boys-t-shirt", outerTol: 26, stepTol: 8, holeTol: 22, holeMaxYRatio: 0.30, softBand: 14, minHolePx: 30 },
-  { id: "boys-shirt", outerTol: 28, stepTol: 9, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
-  { id: "boys-polo", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
-  { id: "boys-hoodie", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
-  { id: "boys-sweatshirt", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
+  { id: "boys-shirt", outerTol: 68, stepTol: 22, holeTol: 24, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
+  { id: "boys-polo", outerTol: 76, stepTol: 22, holeTol: 18, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
+  { id: "boys-hoodie", outerTol: 22, stepTol: 5, holeTol: 12, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
+  { id: "boys-sweatshirt", outerTol: 58, stepTol: 20, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
   { id: "boys-jacket", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
-  { id: "boys-kurta-set", outerTol: 30, stepTol: 9, holeTol: 18, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
-  { id: "boys-jeans", outerTol: 28, stepTol: 9, holeTol: 18, holeMaxYRatio: 0.22, softBand: 14, minHolePx: 30 },
+  { id: "boys-kurta-set", outerTol: 76, stepTol: 24, holeTol: 24, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
+  { id: "boys-jeans", outerTol: 56, stepTol: 18, holeTol: 18, holeMaxYRatio: 0.22, softBand: 14, minHolePx: 30 },
   { id: "boys-joggers", outerTol: 28, stepTol: 9, holeTol: 18, holeMaxYRatio: 0.22, softBand: 14, minHolePx: 30 },
-  { id: "boys-shorts", outerTol: 28, stepTol: 9, holeTol: 18, holeMaxYRatio: 0.26, softBand: 14, minHolePx: 30 },
-  { id: "boys-dungarees", outerTol: 28, stepTol: 9, holeTol: 18, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
-  { id: "boys-night-suit", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
+  { id: "boys-shorts", outerTol: 60, stepTol: 18, holeTol: 18, holeMaxYRatio: 0.26, softBand: 14, minHolePx: 30 },
+  { id: "boys-dungarees", outerTol: 60, stepTol: 18, holeTol: 24, holeMaxYRatio: 0.28, softBand: 14, minHolePx: 30 },
+  { id: "boys-night-suit", outerTol: 58, stepTol: 18, holeTol: 20, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
   // Girls (12 types)
-  { id: "girls-top", outerTol: 28, stepTol: 9, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
-  { id: "girls-t-shirt", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
+  { id: "girls-top", outerTol: 54, stepTol: 18, holeTol: 20, holeMaxYRatio: 0.28, softBand: 14, minHolePx: 30 },
+  { id: "girls-t-shirt", outerTol: 20, stepTol: 5, holeTol: 14, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
   { id: "girls-frock", outerTol: 28, stepTol: 9, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
   { id: "girls-party-dress", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
   { id: "girls-lehenga", outerTol: 26, stepTol: 8, holeTol: 16, holeMaxYRatio: 0.25, softBand: 14, minHolePx: 30 },
@@ -146,6 +146,10 @@ async function processItem(item) {
     // Protect warm beige linen on women's co-ord set while clearing cool-grey studio gradient
     if (item.id === "women-coord-set" && data[p] - data[p + 2] > 10 && data[p] > 110) {
       d += 95;
+    }
+    // Protect soft lilac fabric on girls' t-shirt against grey studio background
+    if (item.id === "girls-t-shirt" && (data[p + 2] - data[p + 1] > 7 || data[p] - data[p + 1] > 7)) {
+      d += 90;
     }
     distField[i] = d;
   }
@@ -289,6 +293,55 @@ async function processItem(item) {
           isBg[idx] = 1;
         }
       }
+    }
+  }
+
+  // Clear smooth lower-left studio gradient corner on boys' heather-grey hoodie
+  if (item.id === "boys-hoodie") {
+    for (let y = Math.floor(h * 0.50); y < h; y++) {
+      for (let x = 0; x < Math.floor(w * 0.30); x++) {
+        const idx = y * w + x;
+        if (isBg[idx]) continue;
+        const p = idx * ch;
+        const lum = (data[p] + data[p + 1] + data[p + 2]) / 3;
+        const sat = Math.max(data[p], data[p + 1], data[p + 2]) - Math.min(data[p], data[p + 1], data[p + 2]);
+        // Only clear smooth bright-neutral backdrop pixels outside the darker textured sleeve
+        if (x < w * 0.145 && lum > 175 && sat < 8) isBg[idx] = 1;
+        else if (y > h * 0.72 && lum > 186 && sat < 8) isBg[idx] = 1;
+        else if (y > h * 0.85 && x < w * 0.29 && lum > 178 && sat < 8) isBg[idx] = 1;
+      }
+    }
+  }
+
+  // Keep only the single largest foreground connected component on items with detached corner shadow blobs
+  if (item.id === "boys-hoodie" || item.id === "girls-t-shirt") {
+    const visited = new Uint8Array(w * h);
+    const bfs = new Int32Array(w * h);
+    let bestCount = 0;
+    let bestList = null;
+    for (let i = 0; i < w * h; i++) {
+      if (isBg[i] || visited[i]) continue;
+      let qh = 0;
+      let qt = 0;
+      bfs[qt++] = i;
+      visited[i] = 1;
+      while (qh < qt) {
+        const cur = bfs[qh++];
+        const cx = cur % w;
+        const cy = (cur - cx) / w;
+        if (cx > 0 && !isBg[cur - 1] && !visited[cur - 1]) { visited[cur - 1] = 1; bfs[qt++] = cur - 1; }
+        if (cx < w - 1 && !isBg[cur + 1] && !visited[cur + 1]) { visited[cur + 1] = 1; bfs[qt++] = cur + 1; }
+        if (cy > 0 && !isBg[cur - w] && !visited[cur - w]) { visited[cur - w] = 1; bfs[qt++] = cur - w; }
+        if (cy < h - 1 && !isBg[cur + w] && !visited[cur + w]) { visited[cur + w] = 1; bfs[qt++] = cur + w; }
+      }
+      if (qt > bestCount) {
+        bestCount = qt;
+        bestList = bfs.slice(0, qt);
+      }
+    }
+    if (bestList) {
+      isBg.fill(1);
+      for (let k = 0; k < bestList.length; k++) isBg[bestList[k]] = 0;
     }
   }
 

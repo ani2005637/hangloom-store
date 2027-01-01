@@ -1,4 +1,11 @@
 import cutoutsData from "@/data/garmentCutouts.json";
+import colorVariantsData from "@/data/colorVariants.json";
+import modelMediaData from "@/data/modelMedia.json";
+
+export interface ModelMediaEntry {
+  imagePath: string;
+  videoPath: string | null;
+}
 
 export type StoreSection = "men" | "women" | "boys" | "girls";
 
@@ -19,6 +26,8 @@ export interface GarmentColor {
   hex: string;
   accentHex?: string;
   backdropHex: string;
+  imagePath?: string;
+  isColorPreview?: boolean;
 }
 
 export interface Product {
@@ -27,6 +36,8 @@ export interface Product {
   typeLabel: string;
   name: string;
   price: number;
+  compareAtPrice?: number;
+  isNew?: boolean;
   priceIsPlaceholder: true;
   fabricLine: string;
   fabricDetail: string;
@@ -67,15 +78,188 @@ const CUTOUT_MAP = cutoutsData as Record<
   { id: string; path: string; width: number; height: number; aspect: number; hookX: number; hookY: number }
 >;
 
+const PROMO_META: Record<string, { compareAtPrice?: number; isNew?: boolean }> = {
+  "men-t-shirt": { compareAtPrice: 2490, isNew: true },
+  "men-formal-shirt": { isNew: true },
+  "men-polo": { isNew: true },
+  "men-hoodie": { compareAtPrice: 5290 },
+  "men-track-jacket": { compareAtPrice: 5990 },
+  "men-kurta": { isNew: true },
+  "men-jeans": { isNew: true },
+  "men-cargo-pants": { compareAtPrice: 4690 },
+  "men-shorts": { compareAtPrice: 2690, isNew: true },
+  "women-top": { compareAtPrice: 1590 },
+  "women-shirt": { isNew: true },
+  "women-kurti": { isNew: true },
+  "women-saree": { isNew: true },
+  "women-dress": { compareAtPrice: 4990, isNew: true },
+  "women-denim-jacket": { compareAtPrice: 5690 },
+  "women-palazzo": { compareAtPrice: 3990, isNew: true },
+  "women-skirt": { compareAtPrice: 3490 },
+  "women-coord-set": { isNew: true },
+  "boys-t-shirt": { compareAtPrice: 1090, isNew: true },
+  "boys-shirt": { isNew: true },
+  "boys-hoodie": { compareAtPrice: 2290, isNew: true },
+  "boys-kurta-set": { isNew: true },
+  "boys-shorts": { compareAtPrice: 1290 },
+  "girls-top": { isNew: true },
+  "girls-frock": { compareAtPrice: 1990, isNew: true },
+  "girls-party-dress": { compareAtPrice: 2990 },
+  "girls-lehenga": { isNew: true },
+  "girls-kurti-set": { isNew: true },
+  "girls-skirt": { compareAtPrice: 1490 },
+};
+
+const COLOR_VARIANTS = colorVariantsData as Record<string, Record<string, string>>;
+
+interface PreviewSpec {
+  id: string;
+  name: string;
+  hex: string;
+  backdropHex?: string;
+}
+
+// Local colour previews generated with sharp (no image generation). Plain garments only!
+const PREVIEW_COLORS_BY_KEY: Record<string, PreviewSpec[]> = {
+  "white-button-shirt": [
+    { id: "powder-blue", name: "Powder Blue", hex: "#9CB4CA" },
+    { id: "sage", name: "Sage", hex: "#8FA191" },
+    { id: "sand", name: "Sand", hex: "#CBBCA4" },
+    { id: "charcoal", name: "Charcoal", hex: "#3B3E44" },
+  ],
+  "men-polo": [
+    { id: "navy", name: "Navy", hex: "#24334C" },
+    { id: "burgundy", name: "Burgundy", hex: "#642632" },
+    { id: "charcoal", name: "Charcoal", hex: "#373A40" },
+    { id: "stone", name: "Stone", hex: "#B3ADA1" },
+  ],
+  hoodie: [
+    { id: "bone", name: "Bone", hex: "#E5E2D9" },
+    { id: "stone", name: "Stone", hex: "#9E9B95" },
+    { id: "forest", name: "Forest", hex: "#2A3E32" },
+    { id: "crimson", name: "Crimson", hex: "#6B2229" },
+  ],
+  "cream-sweatshirt": [
+    { id: "charcoal", name: "Charcoal", hex: "#3A3C42" },
+    { id: "sage", name: "Sage", hex: "#859988" },
+    { id: "navy", name: "Navy", hex: "#2A3A55" },
+    { id: "rust", name: "Rust", hex: "#9B563E" },
+  ],
+  "men-kurta": [
+    { id: "sage", name: "Sage", hex: "#8EA090" },
+    { id: "sky-blue", name: "Sky Blue", hex: "#8BA9C2" },
+    { id: "sandstone", name: "Sandstone", hex: "#C7A984" },
+    { id: "navy", name: "Navy", hex: "#2B3C57" },
+  ],
+  "olive-cargo-pants": [
+    { id: "charcoal", name: "Charcoal", hex: "#383A40" },
+    { id: "khaki", name: "Khaki", hex: "#B6A484" },
+    { id: "slate-blue", name: "Slate Blue", hex: "#4D6073" },
+  ],
+  "wide-leg-trousers": [
+    { id: "charcoal", name: "Charcoal", hex: "#36383E" },
+    { id: "navy", name: "Navy", hex: "#29384F" },
+    { id: "beige", name: "Beige", hex: "#C8BBA4" },
+  ],
+  "beige-shorts": [
+    { id: "olive", name: "Olive", hex: "#596248" },
+    { id: "navy", name: "Navy", hex: "#283750" },
+    { id: "charcoal", name: "Charcoal", hex: "#383A40" },
+  ],
+  "women-shirt": [
+    { id: "cream", name: "Cream", hex: "#EAE3D5" },
+    { id: "sage", name: "Sage", hex: "#8FA191" },
+    { id: "blush", name: "Blush", hex: "#D6A8A9" },
+    { id: "charcoal", name: "Charcoal", hex: "#3D4047" },
+  ],
+  "women-kurti": [
+    { id: "dusty-rose", name: "Dusty Rose", hex: "#BD888A" },
+    { id: "mustard", name: "Mustard", hex: "#C89B42" },
+    { id: "ivory", name: "Ivory", hex: "#EAE3D4" },
+    { id: "navy", name: "Navy", hex: "#283750" },
+  ],
+  "women-dress": [
+    { id: "olive", name: "Olive", hex: "#5A654A" },
+    { id: "navy", name: "Navy", hex: "#2A3952" },
+    { id: "cream", name: "Cream", hex: "#E5DDCE" },
+    { id: "charcoal", name: "Charcoal", hex: "#3B3D43" },
+  ],
+  "women-hoodie": [
+    { id: "charcoal", name: "Charcoal", hex: "#393B41" },
+    { id: "cream", name: "Cream", hex: "#E8E1D3" },
+    { id: "sage", name: "Sage", hex: "#8A9E8D" },
+    { id: "navy", name: "Navy", hex: "#283750" },
+  ],
+  "women-palazzo": [
+    { id: "charcoal", name: "Charcoal", hex: "#3A3C42" },
+    { id: "olive", name: "Olive", hex: "#5C664C" },
+    { id: "dusty-rose", name: "Dusty Rose", hex: "#C28E90" },
+    { id: "navy", name: "Navy", hex: "#2A3A54" },
+  ],
+  "women-skirt": [
+    { id: "beige", name: "Beige", hex: "#CBBCA4" },
+    { id: "burgundy", name: "Burgundy", hex: "#6B2634" },
+    { id: "olive", name: "Olive", hex: "#5A654A" },
+    { id: "navy", name: "Navy", hex: "#2B3C59" },
+  ],
+  "women-coord-set": [
+    { id: "sage", name: "Sage", hex: "#8EA090" },
+    { id: "charcoal", name: "Charcoal", hex: "#3B3D43" },
+    { id: "terracotta", name: "Terracotta", hex: "#B0644E" },
+  ],
+  "boys-t-shirt": [
+    { id: "sage", name: "Sage", hex: "#899E8C" },
+    { id: "charcoal", name: "Charcoal", hex: "#3A3C42" },
+    { id: "cream", name: "Cream", hex: "#E9E1D2" },
+    { id: "mustard", name: "Mustard", hex: "#C89B3C" },
+  ],
+};
+
+function mergeColorPreviews(spec: { cutoutKey: string; defaultColorId: string; colors: GarmentColor[] }, cutoutPath: string | null): GarmentColor[] {
+  const variantMap = COLOR_VARIANTS[spec.cutoutKey];
+  if (!variantMap || !cutoutPath) return spec.colors;
+
+  const baseColors = spec.colors
+    .filter((c) => c.id === spec.defaultColorId || Boolean(variantMap[c.id]))
+    .map((c) =>
+      c.id === spec.defaultColorId
+        ? { ...c, imagePath: cutoutPath, isColorPreview: false }
+        : { ...c, imagePath: variantMap[c.id], isColorPreview: true }
+    );
+
+  const seen = new Set(baseColors.map((c) => c.id));
+  const extras = PREVIEW_COLORS_BY_KEY[spec.cutoutKey] ?? [];
+  for (const ex of extras) {
+    if (seen.has(ex.id)) continue;
+    const p = variantMap[ex.id];
+    if (!p) continue;
+    baseColors.push({
+      id: ex.id,
+      name: ex.name,
+      hex: ex.hex,
+      backdropHex: ex.backdropHex ?? "#E7E7EB",
+      imagePath: p,
+      isColorPreview: true,
+    });
+    seen.add(ex.id);
+  }
+  return baseColors;
+}
+
 function makeProduct(
   spec: Omit<Product, "priceIsPlaceholder" | "measurementsIsPlaceholder" | "cutoutPath" | "photoReady">
 ): Product {
   const cutout = CUTOUT_MAP[spec.cutoutKey];
+  const promo = PROMO_META[spec.id];
+  const cutoutPath = cutout ? cutout.path : null;
   return {
     ...spec,
+    colors: mergeColorPreviews(spec, cutoutPath),
+    compareAtPrice: promo?.compareAtPrice ?? spec.compareAtPrice,
+    isNew: promo?.isNew ?? spec.isNew,
     priceIsPlaceholder: true,
     measurementsIsPlaceholder: true,
-    cutoutPath: cutout ? cutout.path : null,
+    cutoutPath,
     photoReady: Boolean(cutout),
   };
 }
@@ -545,4 +729,25 @@ export function getProductById(id: string): Product | undefined {
 
 export function getDefaultColor(product: Product): GarmentColor {
   return product.colors.find((c) => c.id === product.defaultColorId) ?? product.colors[0];
+}
+
+export function getProductColor(product: Product, colorId?: string | null): GarmentColor {
+  if (colorId) {
+    const found = product.colors.find((c) => c.id === colorId);
+    if (found) return found;
+  }
+  return getDefaultColor(product);
+}
+
+const MODEL_MEDIA = modelMediaData as Record<string, ModelMediaEntry>;
+
+export function getProductModelMedia(product: Product): ModelMediaEntry | null {
+  // Boys and Girls keep product photos only (never AI model photos/videos)
+  if (product.section !== "men" && product.section !== "women") return null;
+  return MODEL_MEDIA[product.cutoutKey] ?? null;
+}
+
+export function getProductColorImage(product: Product, colorId?: string | null): string | null {
+  const color = getProductColor(product, colorId);
+  return color.imagePath ?? product.cutoutPath;
 }

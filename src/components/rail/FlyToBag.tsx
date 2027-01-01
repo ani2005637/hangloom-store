@@ -70,7 +70,7 @@ export function FlyToBag() {
       src={bagFlight.imageSrc}
       alt=""
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[70] h-[160px] w-[130px] object-contain drop-shadow-[0_14px_24px_rgba(20,20,19,0.22)] will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[90] h-[160px] w-[130px] object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.42)] will-change-transform"
       style={{
         transform: `translate3d(${bagFlight.startX}px, ${bagFlight.startY}px, 0) translate(-50%, -50%)`,
       }}

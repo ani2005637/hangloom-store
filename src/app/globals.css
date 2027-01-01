@@ -1,37 +1,96 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-studio: #ecece9;
-  --color-studio-deep: #d9d9d5;
-  --color-ink: #141413;
-  --color-muted: #595955;
-  --color-accent: #c8ff00;
   --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-:root {
+/* Default: dark near-black design with charcoal cards, orange accent, soft purple rail glow */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0e;
+  --bg-elevated: #121218;
+  --card: #17171e;
+  --card-hover: #1f1f29;
+  --stage-top: #14121b;
+  --stage-bottom: #0b0b0e;
+  --rail-glow: rgba(139, 92, 246, 0.34);
+  --rail-glow-soft: rgba(124, 58, 237, 0.16);
+  --rail-glow-warm: rgba(255, 106, 26, 0.1);
+  --ink: #f4f4f6;
+  --ink-soft: #d2d2db;
+  --muted: #9898a6;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --glass: rgba(18, 18, 24, 0.8);
+  --glass-strong: rgba(23, 23, 30, 0.92);
+  --accent: #ff6a1a;
+  --accent-hover: #ff813b;
+  --accent-ink: #0b0b0e;
+  --accent-soft: rgba(255, 106, 26, 0.16);
+  --purple: #8b5cf6;
+  --purple-soft: rgba(139, 92, 246, 0.18);
+  --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.48);
+  --backdrop-overlay: rgba(0, 0, 0, 0.62);
+}
+
+html[data-theme="light"] {
   color-scheme: light;
-  --bg-studio: #ecece9;
-  --bg-studio-top: #f2f2ef;
-  --bg-studio-bottom: #dadad6;
-  --ink: #141413;
-  --accent: #c8ff00;
+  --bg: #f4f3ef;
+  --bg-elevated: #faf9f6;
+  --card: #ffffff;
+  --card-hover: #f7f6f2;
+  --stage-top: #f2f1f5;
+  --stage-bottom: #e2e0e6;
+  --rail-glow: rgba(139, 92, 246, 0.2);
+  --rail-glow-soft: rgba(124, 58, 237, 0.09);
+  --rail-glow-warm: rgba(255, 106, 26, 0.06);
+  --ink: #141416;
+  --ink-soft: #2e2e34;
+  --muted: #5d5d68;
+  --border: rgba(20, 20, 22, 0.11);
+  --border-strong: rgba(20, 20, 22, 0.22);
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --accent: #f05a10;
+  --accent-hover: #ff6a1a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(240, 90, 16, 0.12);
+  --purple: #7c3aed;
+  --purple-soft: rgba(124, 58, 237, 0.11);
+  --shadow-card: 0 14px 36px rgba(20, 20, 22, 0.08);
+  --backdrop-overlay: rgba(20, 20, 22, 0.34);
 }
 
 html,
 body {
   height: 100%;
-  background: var(--bg-studio);
+  background: var(--bg);
   color: var(--ink);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .studio-backdrop {
   background:
-    radial-gradient(ellipse 75% 60% at 50% 38%, #f6f6f3 0%, #eaeae6 58%, #d7d7d3 100%);
+    radial-gradient(ellipse 46% 42% at 50% 44%, var(--rail-glow) 0%, var(--rail-glow-soft) 45%, transparent 78%),
+    radial-gradient(ellipse 30% 24% at 72% 30%, var(--rail-glow-warm) 0%, transparent 70%),
+    linear-gradient(180deg, var(--stage-top) 0%, var(--stage-bottom) 100%);
+}
+
+.rail-stage-glow {
+  background:
+    radial-gradient(ellipse 52% 48% at 50% 48%, var(--rail-glow) 0%, var(--rail-glow-soft) 44%, transparent 75%);
+  filter: blur(26px);
+}
+
+.card-surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
 }
 
 @keyframes ticker-scroll {
@@ -62,6 +121,19 @@ body {
 }
 
 .sr-only-focusable:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
 }

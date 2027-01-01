@@ -232,5 +232,122 @@
     "aspect": 0.8141,
     "hookX": 0.4937,
     "hookY": 0.0411
+  },
+  "boys-shirt": {
+    "id": "boys-shirt",
+    "path": "/garments/boys-shirt.webp",
+    "width": 730,
+    "height": 881,
+    "aspect": 0.8286,
+    "hookX": 0.5046,
+    "hookY": 0.0411
+  },
+  "boys-polo": {
+    "id": "boys-polo",
+    "path": "/garments/boys-polo.webp",
+    "width": 728,
+    "height": 901,
+    "aspect": 0.808,
+    "hookX": 0.4882,
+    "hookY": 0.0409
+  },
+  "boys-hoodie": {
+    "id": "boys-hoodie",
+    "path": "/garments/boys-hoodie.webp",
+    "width": 712,
+    "height": 941,
+    "aspect": 0.7566,
+    "hookX": 0.4989,
+    "hookY": 0.0405
+  },
+  "boys-sweatshirt": {
+    "id": "boys-sweatshirt",
+    "path": "/garments/boys-sweatshirt.webp",
+    "width": 769,
+    "height": 923,
+    "aspect": 0.8332,
+    "hookX": 0.5099,
+    "hookY": 0.0407
+  },
+  "boys-jacket": {
+    "id": "boys-jacket",
+    "path": "/garments/boys-jacket.webp",
+    "width": 776,
+    "height": 838,
+    "aspect": 0.926,
+    "hookX": 0.5257,
+    "hookY": 0.0415
+  },
+  "boys-kurta-set": {
+    "id": "boys-kurta-set",
+    "path": "/garments/boys-kurta-set.webp",
+    "width": 727,
+    "height": 1075,
+    "aspect": 0.6763,
+    "hookX": 0.5931,
+    "hookY": 0.0394
+  },
+  "boys-jeans": {
+    "id": "boys-jeans",
+    "path": "/garments/boys-jeans.webp",
+    "width": 412,
+    "height": 1025,
+    "aspect": 0.402,
+    "hookX": 0.5014,
+    "hookY": 0.0398
+  },
+  "boys-joggers": {
+    "id": "boys-joggers",
+    "path": "/garments/boys-joggers.webp",
+    "width": 451,
+    "height": 1042,
+    "aspect": 0.4328,
+    "hookX": 0.5289,
+    "hookY": 0.0397
+  },
+  "boys-shorts": {
+    "id": "boys-shorts",
+    "path": "/garments/boys-shorts.webp",
+    "width": 659,
+    "height": 903,
+    "aspect": 0.7298,
+    "hookX": 0.4941,
+    "hookY": 0.0409
+  },
+  "boys-dungarees": {
+    "id": "boys-dungarees",
+    "path": "/garments/boys-dungarees.webp",
+    "width": 390,
+    "height": 1041,
+    "aspect": 0.3746,
+    "hookX": 0.4902,
+    "hookY": 0.0397
+  },
+  "boys-night-suit": {
+    "id": "boys-night-suit",
+    "path": "/garments/boys-night-suit.webp",
+    "width": 466,
+    "height": 1038,
+    "aspect": 0.4489,
+    "hookX": 0.4991,
+    "hookY": 0.0397
+  },
+  "girls-top": {
+    "id": "girls-top",
+    "path": "/garments/girls-top.webp",
+    "width": 576,
+    "height": 858,
+    "aspect": 0.6713,
+    "hookX": 0.5134,
+    "hookY": 0.0413
+  },
+  "girls-t-shirt": {
+    "id": "girls-t-shirt",
+    "path": "/garments/girls-t-shirt.webp",
+    "width": 734,
+    "height": 940,
+    "aspect": 0.7809,
+    "hookX": 0.4941,
+    "hookY": 0.0405
   }
 }
