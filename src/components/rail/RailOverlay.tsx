@@ -221,6 +221,54 @@ export function RailOverlay() {
             {/* Left: Back to rail OR brandless 3D Rail pill */}
             <div className="flex shrink-0 items-center">
               {isPieceMode ? (
+                <button
+                  type="button"
+                  onClick={closePiece}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--card)] px-3.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  <span aria-hidden="true">←</span>
+                  <span>{t.backToRail}</span>
+                </button>
+              ) : (
+                <a
+                  href="#rail-top"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card)] px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+                >
+                  <span
+                    className="h-2 w-2 rounded-full bg-[var(--accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>{t.brandlessTag}</span>
+                </a>
+              )}
+            </div>
+
+            {/* Center nav: Shop, New Arrivals, Sale (second row on narrow mobile, inline md+) */}
+            <nav
+              aria-label="Store navigation"
+              className="order-3 flex w-full items-center justify-center gap-1 pt-1 md:order-2 md:w-auto md:pt-0"
+            >
+              {navItems.map((item) => {
+                const active = collectionMode === item.mode;
+                return (
+                  <button
+                    key={item.mode}
+                    type="button"
+                    onClick={() => handleNavMode(item.mode)}
+                    className={`rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:px-3.5 sm:text-[10.5px] ${
+                      active
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                        : "text-[var(--ink-soft)] hover:bg-[var(--card)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </nav>
 
             {/* Right controls: Search, Language (EN/HI), Theme, Wishlist, Bag */}

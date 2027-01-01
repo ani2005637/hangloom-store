@@ -522,6 +522,7 @@ export function PiecePanel() {
               >
                 {isSaved ? `♥ ${t.wishlistLabel}` : `♡ ${t.wishlistLabel}`}
               </button>
+
             </div>
           </div>
 
